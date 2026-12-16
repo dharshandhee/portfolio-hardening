@@ -44,7 +44,7 @@ test('phone numbers and passwords give a warning', () => {
 });
 
 test('invisible characters are removed (hidden text, direction tricks)', () => {
-  const { data } = check(site((d) => { d.about.story = 'a\u{E0041}\u{E0042}b⁠c﻿d‮e​f'; }));
+  const { data } = check(site((d) => { d.about.story = 'a\u{E0041}\u{E0042}b\u{2060}c\u{FEFF}d\u{202E}e\u{200B}f'; }));
   assert.equal(data.about.story, 'abcdef');
 });
 

@@ -80,6 +80,29 @@ That had a cost. The site has animations, WebGL graphics, sound and three games,
 
 Scanners look for keys, not for people. Looking through 73 project screenshots by eye, I found personal details that did not belong in these repositories. I covered them, left three screenshots out, and started each new repository with a fresh history. Commits use GitHub's private email address.
 
+## What the network shows (Wireshark)
+
+On 16 December 2026 I recorded my own visits to the site with `tcpdump` in a Kali Linux virtual machine, using only `dig`, `curl` and Firefox, and read the recording in Wireshark. My own addresses are covered in the pictures, and the recording itself is not published.
+
+| What I saw | What it means |
+|---|---|
+| Plain `http://` answered `200 OK` with the whole page, readable | No redirect to https. Someone on the network path could read or change that page |
+| `https` used TLS 1.3 with `TLS_AES_256_GCM_SHA384` | The content is encrypted |
+| The key exchange was `X25519MLKEM768` | A mix of a classic and a post-quantum method, so recorded traffic is harder to decrypt in the future |
+| Firefox connected over QUIC | The site is served over HTTP/3 as well |
+| DNS advertised HTTP/3 and Encrypted Client Hello (ECH) | A browser that uses ECH can hide the site name |
+| With `curl`, the site name was visible in the Client Hello | ECH only helps if the program uses it |
+
+I did not check whether Firefox used ECH.
+
+![Plain HTTP requests and replies](images/wireshark-http-list.png)
+
+![The page readable over plain HTTP](images/wireshark-http-stream.png)
+
+![TLS 1.3 and the key exchange group](images/wireshark-tls13.png)
+
+![DNS answer advertising HTTP/3 and ECH](images/dig-https-covered.png)
+
 ## What is not perfect
 
 - **A grade is not a guarantee.** A+ means the headers are right. It says nothing about the code.
