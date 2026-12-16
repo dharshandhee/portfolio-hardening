@@ -93,7 +93,9 @@ On 16 December 2026 I recorded my own visits to the site with `tcpdump` in a Kal
 | DNS advertised HTTP/3 and Encrypted Client Hello (ECH) | A browser that uses ECH can hide the site name |
 | With `curl`, the site name was visible in the Client Hello | ECH only helps if the program uses it |
 
-I did not check whether Firefox used ECH.
+With DNS over HTTPS set to Max Protection, Firefox did use ECH: Cloudflare's test page (`/cdn-cgi/trace`) reported `sni=encrypted`, together with HTTP/3, TLS 1.3 and `X25519MLKEM768`. My own address and location are covered.
+
+![Firefox using Encrypted Client Hello](images/firefox-ech.png)
 
 ![Plain HTTP requests and replies](images/wireshark-http-list.png)
 
